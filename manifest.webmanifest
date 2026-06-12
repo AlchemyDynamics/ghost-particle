@@ -1,0 +1,14 @@
+{
+  "name": "Ghost Particle",
+  "short_name": "Ghost Particle",
+  "description": "Fire a particle accelerator, then dive inside the collision as an abstract ghost particle. Commune with the Standard Model frozen at 10⁻²² seconds.",
+  "start_url": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#04050d",
+  "theme_color": "#04050d",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

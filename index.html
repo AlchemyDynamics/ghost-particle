@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>GHOST PARTICLE — Dive Inside the Collision</title>
+<meta name="description" content="Fire a particle accelerator, then dive INSIDE the collision as an abstract ghost particle. Commune with every particle of the Standard Model frozen at 10⁻²² seconds — and one day, become the Higgs itself." />
+<meta name="theme-color" content="#04050d" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Ghost Particle" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" href="icon-512.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ======= INTRO SPLASH ======= -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-wisp" aria-hidden="true"><span class="w1"></span><span class="w2"></span><span class="w3"></span></div>
+    <h1 class="splash-title">GHOST<br>PARTICLE</h1>
+    <p class="splash-tag">The detector sees the tracks.<br><b>You</b> can see the particles themselves.</p>
+    <button id="splash-start" class="btn-start">▶ &nbsp;ENTER THE MACHINE</button>
+    <p class="splash-fact" id="splash-fact"></p>
+  </div>
+</div>
+
+<!-- ======= TOP BAR ======= -->
+<header id="topbar">
+  <div class="brand"><strong>GHOST<span class="brand-wisp" aria-hidden="true">◌</span>PARTICLE</strong></div>
+  <div class="topstats">
+    <div class="stat"><span id="stat-collisions">0</span><label>Collisions</label></div>
+    <div class="stat"><span id="stat-dives">0</span><label>Dives</label></div>
+    <div class="stat"><span id="stat-discovered">0/32</span><label>Spirit Log</label></div>
+    <div class="stat"><span id="stat-score">0</span><label>Resonance</label></div>
+  </div>
+  <div class="topbtns">
+    <button id="btn-help" title="How to play">❓</button>
+    <button id="btn-mute" title="Sound on/off">🔊</button>
+    <button id="btn-trophies" title="Achievements">🏆</button>
+  </div>
+</header>
+
+<!-- ======= MAIN LAYOUT ======= -->
+<main id="layout">
+
+  <!-- LEFT PANEL: CONTROL ROOM ⟷ THE INSTANT -->
+  <section id="controls" class="panel">
+
+    <!-- collider phase -->
+    <div class="collider-ui">
+      <h2>⚡ CONTROL ROOM</h2>
+
+      <div class="era-display">
+        <div class="era-name" id="era-name">Cyclotron Era</div>
+        <div class="era-sub" id="era-sub">1930s — palm-sized spiral</div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <label>BEAM ENERGY <span class="info-dot" data-tip="√s = collision energy. E = mc² — heavier particles need more energy to create! The LHC reaches 13.6 TeV.">i</span></label>
+          <span class="slider-val" id="val-energy">1.0 GeV</span>
+        </div>
+        <input type="range" id="sl-energy" min="0" max="1000" value="180" />
+        <div class="slider-marks"><span>0.3 GeV</span><span>10</span><span>200</span><span>13.6 TeV</span></div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <label>BEAM INTENSITY <span class="info-dot" data-tip="Luminosity — more intensity = more collisions = better odds of producing RARE particles.">i</span></label>
+          <span class="slider-val" id="val-lumi">50%</span>
+        </div>
+        <input type="range" id="sl-lumi" min="5" max="100" value="50" />
+        <div class="slider-marks"><span>sparse</span><span>LHC-grade</span></div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <label>MAGNET FIELD <span class="info-dot" data-tip="The solenoid bends charged tracks: R = pT / (0.3·B). CMS uses 3.8 T!">i</span></label>
+          <span class="slider-val" id="val-bfield">3.8 T</span>
+        </div>
+        <input type="range" id="sl-bfield" min="5" max="80" value="38" />
+        <div class="slider-marks"><span>0.5 T</span><span>8 T</span></div>
+      </div>
+
+      <button id="btn-fire"><span class="fire-label">🔥 FIRE</span><span class="fire-sub">collide the beams</span></button>
+      <button id="btn-dive" class="hidden"><span class="dive-label">🌀 DIVE INTO THE COLLISION</span><span class="dive-sub">become the ghost</span></button>
+
+      <div id="event-report" class="event-report">
+        <em>Power up and fire to create your first collision…</em>
+      </div>
+    </div>
+
+    <!-- ghost phase -->
+    <div class="ghost-ui">
+      <h2>👻 THE INSTANT</h2>
+      <div class="ghost-status">
+        <div class="gs-row"><label>Time</label><b>t ≈ 10⁻²² s · frozen</b></div>
+        <div class="gs-row"><label>Communed</label><b id="ghost-count">0 / 0</b></div>
+      </div>
+
+      <div class="ghost-hint">
+        <p><b>Drift</b> — WASD / arrows · Space &amp; Shift for up / down</p>
+        <p><b>Or click a spirit</b> — the ghost flies to it</p>
+        <p><b>Commune</b> — stay close until the ring closes</p>
+        <p class="gh-dim">Drag to look around · scroll to pull back</p>
+      </div>
+
+      <div id="higgs-block" class="higgs-block hidden">
+        <h3>👑 HIGGS FORM <span class="hf-key">[H]</span></h3>
+        <p class="hf-desc">Become the field: 125 GeV, spin 0, charge 0. Massive spirits lean toward you. Then — the golden decay.</p>
+        <button id="btn-higgs">✨ ASSUME HIGGS FORM</button>
+        <div class="higgs-timer">
+          <div class="higgs-timer-fill" id="higgs-timer-fill"></div>
+          <span id="higgs-timer-label"></span>
+        </div>
+      </div>
+
+      <button id="btn-resurface"><span class="dive-label">⬆ RESURFACE</span><span class="dive-sub">back to the control room [R]</span></button>
+    </div>
+  </section>
+
+  <!-- 3D VIEWPORT -->
+  <section id="viewport">
+    <canvas id="scene3d"></canvas>
+    <div class="ghost-vignette" aria-hidden="true"></div>
+    <div id="dive-flash" aria-hidden="true"></div>
+    <div class="viewport-hud">
+      <div class="hud-left" id="hud-status">DETECTOR READY</div>
+      <div class="hud-right">
+        <button id="btn-fs" title="Fullscreen">⛶</button>
+        <button id="btn-cam-reset" title="Reset camera">⌖</button>
+      </div>
+    </div>
+    <div class="viewport-hint" id="viewport-hint">🖱️ drag to rotate · scroll to zoom · fire, then <b>dive inside</b> the collision</div>
+    <div class="detector-legend">
+      <span><i style="background:#22d3ee"></i>Tracker</span>
+      <span><i style="background:#4ade80"></i>ECAL</span>
+      <span><i style="background:#fb923c"></i>HCAL</span>
+      <span><i style="background:#f87171"></i>Muon chambers</span>
+    </div>
+    <div id="commune-card"></div>
+  </section>
+
+  <!-- SPIRIT LOG -->
+  <section id="dex" class="panel">
+    <button id="dex-toggle" class="dex-toggle" title="Minimize Spirit Log">▶</button>
+    <h2>📖 SPIRIT LOG <span id="dex-count" class="dex-count">0/32</span></h2>
+    <div class="dex-tabs">
+      <button class="dex-tab active" data-filter="all">All</button>
+      <button class="dex-tab" data-filter="Lepton">Leptons</button>
+      <button class="dex-tab" data-filter="Quark">Quarks</button>
+      <button class="dex-tab" data-filter="Boson">Bosons</button>
+      <button class="dex-tab" data-filter="Hadron">Hadrons</button>
+    </div>
+    <div id="dex-grid" class="dex-grid"></div>
+  </section>
+</main>
+
+<!-- ======= DISCOVERY MODAL ======= -->
+<div id="modal-discovery" class="modal hidden">
+  <div class="modal-card discovery-card" id="discovery-card">
+    <div class="disco-banner" id="disco-banner">COMMUNED — NEW SPIRIT!</div>
+    <div class="disco-symbol" id="disco-symbol">μ</div>
+    <h2 id="disco-name">Muon</h2>
+    <div class="disco-rarity" id="disco-rarity">Common</div>
+    <p class="disco-tagline" id="disco-tagline"></p>
+    <div class="disco-stats" id="disco-stats"></div>
+    <p class="disco-fact" id="disco-fact"></p>
+    <p class="disco-how" id="disco-how"></p>
+    <p class="disco-history" id="disco-history"></p>
+    <div class="disco-points" id="disco-points">+10 Resonance</div>
+    <button class="btn-close-modal" id="disco-close">KEEP DRIFTING →</button>
+  </div>
+</div>
+
+<!-- ======= DEX PROFILE MODAL ======= -->
+<div id="modal-profile" class="modal hidden">
+  <div class="modal-card profile-card" id="profile-card"></div>
+</div>
+
+<!-- ======= TROPHIES MODAL ======= -->
+<div id="modal-trophies" class="modal hidden">
+  <div class="modal-card trophies-card">
+    <h2>🏆 ACHIEVEMENTS</h2>
+    <div id="trophy-list" class="trophy-list"></div>
+    <button class="btn-close-modal" data-close>CLOSE</button>
+  </div>
+</div>
+
+<!-- ======= HELP MODAL ======= -->
+<div id="modal-help" class="modal hidden">
+  <div class="modal-card help-card">
+    <h2>👻 HOW TO BE A GHOST PARTICLE</h2>
+    <ol>
+      <li><b>⚡ Run the collider.</b> Set the beam energy (E = mc² — heavier particles need bigger smashes), crank the intensity, and hit FIRE.</li>
+      <li><b>🌀 Dive inside.</b> When the beams collide, dive into the collision point. Time freezes at 10⁻²² seconds — and you become the ghost: the unseen observer no detector can record.</li>
+      <li><b>👻 Drift &amp; commune.</b> Every glowing spirit is a real particle frozen mid-flight on its real trajectory. Fly close (WASD, or just click one) and stay near it — when the ring closes, you've communed and it joins your Spirit Log.</li>
+      <li><b>🧲 Read the frozen instant:</b> curling filaments = charged particles bent by the magnet · straight rays = photons &amp; neutrals · sprays = quark jets · the dashed one that almost isn't there? That's the neutrino — your kindred spirit.</li>
+      <li><b>👑 The endgame:</b> commune with the W, Z, and top quark, then fire past 5 TeV at full intensity. Somewhere in one of those collisions, the Higgs boson is waiting. Commune with it and you unlock <b>HIGGS FORM</b> — 16 seconds as the heaviest, strangest particle of all, ending in the golden decay: H → γγ.</li>
+    </ol>
+    <p class="help-foot">Every particle is real. Every mass, charge, spin, lifetime, and decay is the actual Standard Model (PDG 2024). Only the ghost is imaginary. Probably. 🌌</p>
+    <button class="btn-close-modal" data-close>START HAUNTING ⚛️</button>
+  </div>
+</div>
+
+<!-- ======= TOASTS ======= -->
+<div id="toasts"></div>
+
+<!-- ======= CONFETTI CANVAS ======= -->
+<canvas id="confetti"></canvas>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/OrbitControls.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
