@@ -382,7 +382,8 @@ const Scene3D = (() => {
     while (eventGroup.children.length) eventGroup.remove(eventGroup.children[0]);
     trackMeshes = [];
     animating = [];
-    ringPulses = ringPulses.filter(r => r.sprite.parent === microGroup);
+    // photon-streak pulses carry a `line` instead of a `sprite` — guard both
+    ringPulses = ringPulses.filter(r => (r.sprite || r.line) && (r.sprite || r.line).parent === microGroup);
   }
 
   /* ---------- beam / fire animation ---------- */
@@ -550,7 +551,7 @@ const Scene3D = (() => {
   function clearMicroWorld() {
     microGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); });
     while (microGroup.children.length) microGroup.remove(microGroup.children[0]);
-    ringPulses = ringPulses.filter(r => r.sprite.parent !== microGroup);
+    ringPulses = ringPulses.filter(r => (r.sprite || r.line) && (r.sprite || r.line).parent !== microGroup);
     motes = [];
     ghost = null;
     instantCore = null;

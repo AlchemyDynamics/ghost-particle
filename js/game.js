@@ -48,6 +48,7 @@
       score: state.score,
       achievements: [...state.achievements],
       higgsFormUnlocked: state.higgsFormUnlocked,
+      higgsDryFires: state.higgsDryFires,
     }));
   }
   function load() {
@@ -61,6 +62,7 @@
       state.score = d.score || 0;
       state.achievements = new Set(d.achievements || []);
       state.higgsFormUnlocked = !!d.higgsFormUnlocked;
+      state.higgsDryFires = d.higgsDryFires || 0;
     } catch (e) { /* fresh start */ }
   }
 
